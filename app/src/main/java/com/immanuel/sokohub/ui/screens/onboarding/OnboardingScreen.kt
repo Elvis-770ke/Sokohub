@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -23,12 +24,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.immanuel.sokohub.R
 import com.immanuel.sokohub.ui.theme.blu
 
 
 @Composable
-fun OnboardingScreen(){
+fun OnboardingScreen(navController: NavController){
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -64,13 +67,13 @@ fun OnboardingScreen(){
         )
         Spacer(modifier = Modifier.height(10.dp))
         Button(
-            onClick = {},
+            onClick = { navController.navigate("home") },
             colors = ButtonDefaults.buttonColors(blu),
             shape = RoundedCornerShape(10.dp),
             modifier = Modifier.width(350.dp),
 
         ) {
-            Text(text = "Getstarted")
+            Text(text = "Get Started")
 
         }
 
@@ -83,5 +86,5 @@ fun OnboardingScreen(){
 @Preview(showBackground = true)
 @Composable
 fun OnboardingScreenPreview(){
-    OnboardingScreen()
+    OnboardingScreen(navController = rememberNavController())
 }

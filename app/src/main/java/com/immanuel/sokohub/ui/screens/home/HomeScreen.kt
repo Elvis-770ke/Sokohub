@@ -40,17 +40,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.layout.ContentScale
-
-
-
-
-
-
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import com.immanuel.sokohub.navigation.ROUT_INTENT
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(){
+fun HomeScreen(navController: NavController){
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -126,18 +123,44 @@ fun HomeScreen(){
 
         Spacer(modifier = Modifier.height(10.dp))
 
-            Button(
-                onClick = {},
-                colors = ButtonDefaults.buttonColors(blu),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.width(250.dp),
 
-                ) {
-                Text(text = "Shop Now")
-
-            }
 
            }
+        Button(
+            onClick = { navController.navigate(ROUT_INTENT) },
+            colors = ButtonDefaults.buttonColors(blu),
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier.width(200.dp),
+
+            ) {
+            Text(text = "Shop Now")
+
+        }
+        Row(modifier = Modifier.fillMaxWidth().padding(start = 10.dp)){
+            Column {
+                Image(
+                    painter = painterResource(R.drawable.grocery),
+                    contentDescription = "product",
+                    modifier = Modifier.size(200.dp),
+                    contentScale = ContentScale.Crop
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+
+
+        }
+        Button(
+            onClick = { navController.navigate(ROUT_INTENT) },
+            colors = ButtonDefaults.buttonColors(blu),
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier.width(200.dp),
+
+            ) {
+            Text(text = "Shop Now")
+
+        }
         }
     }
 
@@ -145,5 +168,5 @@ fun HomeScreen(){
 @Preview(showBackground = true)
 @Composable
 fun HomeScreenPreview() {
-    HomeScreen()
+    HomeScreen(navController = rememberNavController())
 }

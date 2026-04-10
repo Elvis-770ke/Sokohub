@@ -23,11 +23,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.immanuel.sokohub.R
+import com.immanuel.sokohub.navigation.ROUT_LOGIN
 import com.immanuel.sokohub.ui.theme.blu
 
 @Composable
-fun RegisterScreen() {
+fun RegisterScreen(navController: NavController) {
 
     // State variables
     var username by remember { mutableStateOf("") }
@@ -178,11 +181,16 @@ fun RegisterScreen() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Login text
-            Text(
-                text = "Already have an account? Login",
-                color = Color.Black
-            )
+            TextButton(onClick = { navController.navigate(ROUT_LOGIN) }) {
+                // Login text
+                Text(
+                    text = "Already have an account? Login",
+                    color = Color.Black
+                )
+
+            }
+
+
         }
     }
 }
@@ -190,5 +198,5 @@ fun RegisterScreen() {
 @Preview(showBackground = true)
 @Composable
 fun RegisterScreenPreview() {
-    RegisterScreen()
+    RegisterScreen(navController = rememberNavController())
 }
