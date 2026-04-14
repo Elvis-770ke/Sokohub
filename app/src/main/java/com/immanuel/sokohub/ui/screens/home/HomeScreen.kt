@@ -42,7 +42,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.layout.ContentScale
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.immanuel.sokohub.navigation.ROUT_ABOUT
 import com.immanuel.sokohub.navigation.ROUT_INTENT
+import com.immanuel.sokohub.navigation.ROUT_REGISTER
+import com.immanuel.sokohub.navigation.ROUT_SERVICE
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -136,6 +139,7 @@ fun HomeScreen(navController: NavController){
             Text(text = "Shop Now")
 
         }
+
         Row(modifier = Modifier.fillMaxWidth().padding(start = 10.dp)){
             Column {
                 Image(
@@ -152,13 +156,23 @@ fun HomeScreen(navController: NavController){
 
         }
         Button(
-            onClick = { navController.navigate(ROUT_INTENT) },
+            onClick = { navController.navigate(ROUT_REGISTER) },
             colors = ButtonDefaults.buttonColors(blu),
             shape = RoundedCornerShape(10.dp),
             modifier = Modifier.width(200.dp),
 
             ) {
             Text(text = "Shop Now")
+
+        }
+        Button(
+            onClick = { navController.navigate(ROUT_ABOUT) },
+            colors = ButtonDefaults.buttonColors(blu),
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier.width(200.dp),
+
+            ) {
+            Text(text = "Business Card")
 
         }
         }
