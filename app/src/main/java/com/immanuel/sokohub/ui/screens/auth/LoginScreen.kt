@@ -2,57 +2,56 @@ package com.immanuel.sokohub.ui.screens.auth
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.immanuel.sokohub.R
+import com.immanuel.sokohub.data.AuthViewModel
 import com.immanuel.sokohub.navigation.ROUT_HOME
 import com.immanuel.sokohub.navigation.ROUT_REGISTER
+import com.immanuel.sokohub.ui.theme.blu
 
 @Composable
 fun LoginScreen(navController: NavController) {
 
-    // State variables
-    var username by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
+    // STATE
+    var username by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf("") }
+    var password by rememberSaveable { mutableStateOf("") }
+    var errorMessage by remember { mutableStateOf("") }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
+    val context = LocalContext.current
+    val authViewModel = remember { AuthViewModel(navController, context) }
 
-        // Full-screen background
+    Box(modifier = Modifier.fillMaxSize()) {
+
+        // BACKGROUND
         Image(
             painter = painterResource(R.drawable.background),
-            contentDescription = "Background",
+            contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
         )
-        Image(
-            painter = painterResource(R.drawable.product),
-            contentDescription = "product",
-            modifier = Modifier.size(300.dp)
 
-        )
-
-        // Form content
+        // CONTENT
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -61,64 +60,92 @@ fun LoginScreen(navController: NavController) {
             verticalArrangement = Arrangement.Center
         ) {
 
-            // Title
             Text(
                 text = "Welcome Back",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.ExtraBold,
-                fontFamily = FontFamily.SansSerif,
+                style = MaterialTheme.typography.headlineSmall,
                 color = Color.Magenta
             )
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Username input
+            // USERNAME
             OutlinedTextField(
                 value = username,
                 onValueChange = { username = it },
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text("Username") },
-                leadingIcon = { Icon(Icons.Default.Person, contentDescription = "Username") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
-                colors = OutlinedTextFieldDefaults.colors(
-                    unfocusedBorderColor = Color.Magenta,
-                    focusedBorderColor = Color.Black,
-                    unfocusedLeadingIconColor = Color.Magenta,
-                    focusedLeadingIconColor = Color.Black
-                )
+                leadingIcon = { Icon(Icons.Default.Person, null) }
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Email input
+            // EMAIL
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text("Email") },
-                leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                colors = OutlinedTextFieldDefaults.colors(
-                    unfocusedBorderColor = Color.Magenta,
-                    focusedBorderColor = Color.Black,
-                    unfocusedLeadingIconColor = Color.Magenta,
-                    focusedLeadingIconColor = Color.Black
-                )
+                leadingIcon = { Icon(Icons.Default.Email, null) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            TextButton(onClick = { navController.navigate(ROUT_REGISTER)})
-              { Text(
-                text = " Don't have an account? Register"
+            // PASSWORD
+            OutlinedTextField(
+                value = password,
+                onValueChange = { password = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Password") },
+                leadingIcon = { Icon(Icons.Default.Lock, null) },
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
             )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // ERROR
+            if (errorMessage.isNotEmpty()) {
+                Text(text = errorMessage, color = Color.Red)
             }
 
+            Spacer(modifier = Modifier.height(12.dp))
 
-            TextButton(onClick = { navController.navigate(ROUT_HOME)}) {
-                Text(
-                    text = "Go to Home"
-                )
+            // LOGIN BUTTON
+            Button(
+                onClick = {
+
+                    errorMessage = when {
+                        username.isBlank() -> "Username required"
+                        email.isBlank() -> "Email required"
+                        password.length < 6 -> "Password must be at least 6 characters"
+                        else -> {
+                            authViewModel.login(email, password)
+                            
+                            ""
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = blu),
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Login")
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // NAVIGATION
+            TextButton(onClick = {
+                navController.navigate(ROUT_REGISTER)
+            }) {
+                Text("Don't have an account? Register")
+            }
+
+            TextButton(onClick = {
+                navController.navigate(ROUT_HOME)
+            }) {
+                Text("Go to Home")
             }
         }
     }

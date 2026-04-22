@@ -4,15 +4,20 @@ package com.immanuel.sokohub.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.immanuel.sokohub.ui.screens.about.AboutScreen
 import com.immanuel.sokohub.ui.screens.auth.LoginScreen
 import com.immanuel.sokohub.ui.screens.auth.RegisterScreen
 import com.immanuel.sokohub.ui.screens.home.HomeScreen
 import com.immanuel.sokohub.ui.screens.intent.IntentScreen
 import com.immanuel.sokohub.ui.screens.onboarding.OnboardingScreen
+import com.immanuel.sokohub.ui.screens.products.AddProductScreen
+import com.immanuel.sokohub.ui.screens.products.UpdateProductScreen
+import com.immanuel.sokohub.ui.screens.products.ViewProductScreen
 import com.immanuel.sokohub.ui.screens.scaffold.ScaffoldScreen
 import com.immanuel.sokohub.ui.screens.service.ServiceScreen
 import com.immanuel.sokohub.ui.screens.splash.SplashScreen
@@ -55,9 +60,22 @@ fun AppNavHost(
         }
         composable(ROUT_SCAFFOLD) {
             ScaffoldScreen(navController)
+            }
+
+        composable(ROUTE_ADD_PRODUCT) { AddProductScreen(navController) }
+
+        composable(ROUTE_VIEW_PRODUCTS) { ViewProductScreen(navController) }
+
+        composable(
+            ROUTE_UPDATE_PRODUCT,
+            arguments = listOf(navArgument("productId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val productId = backStackEntry.arguments?.getString("productId")!!
+            UpdateProductScreen(navController, productId)
         }
-    }
+        }
 }
+
 
 
 

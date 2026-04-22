@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "779934689990",
+    "project_id": "sokohub2",
+    "storage_bucket": "sokohub2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:779934689990:android:dd2cd19cdaa7fe0b2945c7",
+        "android_client_info": {
+          "package_name": "com.immanuel.sokohub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLZLrv2Bu-jYkQ08wohdyRcYkm0jBMhfc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
